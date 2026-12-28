@@ -1,0 +1,212 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | Internship Matching System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css\style.css' %}">
+</head>
+
+<body>
+
+    <div class="registration-container">
+
+        <!-- Left Section -->
+        <div class="registration-info">
+            <div class="brand">
+                <div class="brand-icon">IMS</div>
+                <span>Internship Matching System</span>
+            </div>
+
+            <div class="info-content">
+                <p class="welcome-label">WELCOME TO IMS</p>
+
+                <h1>Start your career journey with us.</h1>
+
+                <p class="info-description">
+                    Create your student account to discover internship
+                    opportunities, showcase your skills and connect
+                    with companies.
+                </p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Discover internship opportunities</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Showcase your skills and experience</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Track your application progress</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="info-footer">
+                Student Skills and Internship Matching System
+            </p>
+        </div>
+
+
+        <!-- Right Section -->
+        <div class="registration-form-section">
+
+            <div class="form-wrapper">
+
+                <div class="form-heading">
+                    <p class="form-label">STUDENT ACCOUNT</p>
+                    <h2>Create your account</h2>
+                    <p>Fill in your details to get started.</p>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Username -->
+                    <div class="mb-3">
+                        <label for="{{ form.username.id_for_label }}"
+                               class="form-label">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% for error in form.username.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Name Fields -->
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.first_name.id_for_label }}"
+                                   class="form-label">
+                                First Name
+                            </label>
+
+                            {{ form.first_name }}
+
+                            {% for error in form.first_name.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.last_name.id_for_label }}"
+                                   class="form-label">
+                                Last Name
+                            </label>
+
+                            {{ form.last_name }}
+
+                            {% for error in form.last_name.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label for="{{ form.email.id_for_label }}"
+                               class="form-label">
+                            University Email
+                        </label>
+
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="mb-3">
+                        <label for="{{ form.password1.id_for_label }}"
+                               class="form-label">
+                            Password
+                        </label>
+
+                        {{ form.password1 }}
+
+                        {% for error in form.password1.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Confirm Password -->
+                    <div class="mb-3">
+                        <label for="{{ form.password2.id_for_label }}"
+                               class="form-label">
+                            Confirm Password
+                        </label>
+
+                        {{ form.password2 }}
+
+                        {% for error in form.password2.errors %}
+                            <div class="field-error">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- Password Help -->
+                    <div class="password-help">
+                        Your password must meet Django's password
+                        validation requirements.
+                    </div>
+
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn register-btn w-100">
+                        Create Account
+                    </button>
+
+                </form>
+
+
+                <!-- Login Link -->
+                <div class="login-link">
+                    Already have an account?
+                    <a href="#">Log in</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>

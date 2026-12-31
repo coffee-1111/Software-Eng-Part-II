@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'coordinator',
     'internships',
     'common',
+    'companies',
 ]
 
 MIDDLEWARE = [

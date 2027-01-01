@@ -1,73 +1,256 @@
+
 {% load static %}
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Login | Internship Matching System</title>
 
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-        crossorigin="anonymous"
-    >
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
 
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Shared colour palette -->
+    <link rel="stylesheet"
+        href="{% static 'css/theme.css' %}">
+
+    <!-- Authentication styling -->
+    <link rel="stylesheet"
+        href="{% static 'css/style.css' %}">
 </head>
-<body class="bg-light">
 
-    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+<body>
 
-        <div class="card shadow-sm p-4" style="width: 100%; max-width: 420px;">
+    <div class="registration-container login-container">
 
-            <h2 class="text-center mb-2">Welcome Back</h2>
-            <p class="text-center text-muted mb-4">
-                Log in to your account
-            </p>
+        <!-- Left Section -->
+        <div class="registration-info">
 
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert alert-danger">
-                        {{ message }}
+            <div class="brand">
+                <div class="brand-icon">IMS</div>
+                <span>Internship Matching System</span>
+            </div>
+
+            <div class="info-content">
+
+                <p class="welcome-label">
+                    WELCOME BACK TO IMS
+                </p>
+
+                <h1>Your next opportunity starts here.</h1>
+
+                <p class="info-description">
+                    Connect with opportunities, manage internships
+                    and take the next step in your professional
+                    journey.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Access your personalised dashboard</span>
                     </div>
-                {% endfor %}
-            {% endif %}
 
-            <form method="POST">
-                {% csrf_token %}
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Manage your internship journey</span>
+                    </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Username</label>
-                    <input type="text"
-                           name="username"
-                           class="form-control"
-                           required>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span>Stay connected and informed</span>
+                    </div>
+
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <input type="password"
-                           name="password"
-                           class="form-control"
-                           required>
-                </div>
+            </div>
 
-                <button type="submit" class="btn btn-primary w-100">
-                    Log In
-                </button>
-
-            </form>
-
-            <p class="text-center mt-4 mb-0">
-                Don't have an account?
-                <a href="{% url 'register' %}">Register</a>
+            <p class="info-footer">
+                Student Skills and Internship Matching System
             </p>
 
         </div>
 
+
+        <!-- Right Section -->
+        <div class="registration-form-section login-form-section">
+
+            <div class="form-wrapper login-form-wrapper">
+
+                <div class="login-heading-icon">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                </div>
+
+                <div class="form-heading">
+
+                    <p class="form-label">ACCOUNT LOGIN</p>
+
+                    <h2>Welcome back</h2>
+
+                    <p>
+                        Enter your credentials to access your account.
+                    </p>
+
+                </div>
+
+
+                <!-- Error Messages -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %}"
+                             role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <!-- Username -->
+                    <div class="mb-4">
+
+                        <label for="username" class="form-label">
+                            Username
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <i class="bi bi-person auth-input-icon"></i>
+
+                            <input type="text"
+                                   id="username"
+                                   name="username"
+                                   class="form-control auth-input"
+                                   placeholder="Enter your username"
+                                   autocomplete="username"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="mb-4">
+
+                        <label for="password" class="form-label">
+                            Password
+                        </label>
+
+                        <div class="auth-input-wrapper">
+
+                            <i class="bi bi-lock auth-input-icon"></i>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   class="form-control auth-input password-input"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    id="passwordToggle"
+                                    aria-label="Show password"
+                                    aria-pressed="false">
+
+                                <i class="bi bi-eye"
+                                   id="passwordIcon"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                            class="btn register-btn login-btn w-100">
+
+                        Log In
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </button>
+
+                </form>
+
+
+                <!-- Register Link -->
+                <div class="login-link auth-divider">
+
+                    Don't have an account?
+
+                    <a href="{% url 'register' %}">
+                        Register
+                    </a>
+
+                </div>
+
+
+                <!-- Security Footer -->
+                <div class="security-note">
+
+                    <i class="bi bi-shield-check"></i>
+
+                    Secure access to your IMS account
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <!-- Password Visibility Toggle -->
+    <script>
+        const passwordInput = document.getElementById('password');
+        const passwordToggle = document.getElementById('passwordToggle');
+        const passwordIcon = document.getElementById('passwordIcon');
+
+        passwordToggle.addEventListener('click', function () {
+
+            const isHidden = passwordInput.type === 'password';
+
+            passwordInput.type = isHidden ? 'text' : 'password';
+
+            passwordIcon.classList.toggle('bi-eye', !isHidden);
+            passwordIcon.classList.toggle('bi-eye-slash', isHidden);
+
+            passwordToggle.setAttribute(
+                'aria-label',
+                isHidden ? 'Hide password' : 'Show password'
+            );
+
+            passwordToggle.setAttribute(
+                'aria-pressed',
+                String(isHidden)
+            );
+
+        });
+    </script>
 
 </body>
 </html>

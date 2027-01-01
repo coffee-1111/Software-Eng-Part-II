@@ -11,7 +11,8 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f6fb;
+    background-color: var(--background);
+    color: var(--text);
     min-height: 100vh;
 }
 
@@ -33,9 +34,13 @@ body {
 
 .registration-info {
     width: 42%;
-    background: linear-gradient(145deg, #172554, #1e40af);
-    color: white;
+    background: linear-gradient(
+        145deg,
+        var(--auth-gradient-start),
+        var(--auth-gradient-end)
+    );
 
+    color: white;
     padding: 45px 55px;
 
     display: flex;
@@ -55,16 +60,16 @@ body {
 .brand-icon {
     width: 45px;
     height: 45px;
+    flex-shrink: 0;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
     background-color: white;
-    color: #1e40af;
+    color: var(--primary);
 
     border-radius: 10px;
-
     font-size: 15px;
     font-weight: 800;
 }
@@ -75,7 +80,7 @@ body {
 }
 
 .welcome-label {
-    color: #bfdbfe;
+    color: var(--auth-text-muted);
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -92,7 +97,7 @@ body {
 }
 
 .info-description {
-    color: #dbeafe;
+    color: var(--auth-text-light);
     font-size: 16px;
     line-height: 1.8;
 
@@ -110,13 +115,14 @@ body {
     align-items: center;
     gap: 12px;
 
-    color: #eff6ff;
+    color: #f0f7f3;
     font-size: 15px;
 }
 
 .feature-icon {
     width: 24px;
     height: 24px;
+    flex-shrink: 0;
 
     display: flex;
     justify-content: center;
@@ -130,8 +136,9 @@ body {
 }
 
 .info-footer {
-    color: #bfdbfe;
+    color: var(--auth-text-muted);
     font-size: 12px;
+    margin-bottom: 0;
 }
 
 
@@ -146,6 +153,7 @@ body {
     justify-content: center;
     align-items: center;
 
+    background: var(--surface);
     padding: 50px 30px;
 }
 
@@ -158,8 +166,8 @@ body {
     margin-bottom: 30px;
 }
 
-.form-label {
-    color: #2563eb;
+.form-heading .form-label {
+    color: var(--secondary);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -168,7 +176,7 @@ body {
 }
 
 .form-heading h2 {
-    color: #172554;
+    color: var(--primary);
     font-size: 30px;
     font-weight: 700;
 
@@ -176,16 +184,16 @@ body {
 }
 
 .form-heading p:last-child {
-    color: #64748b;
+    color: var(--muted);
     font-size: 14px;
 }
 
 
 /* ========================================
-   FORM INPUTS
+   FORM LABELS AND INPUTS
 ======================================== */
 
-.form-wrapper .form-label {
+.form-wrapper form .form-label {
     color: #334155;
     font-size: 14px;
     font-weight: 600;
@@ -194,25 +202,34 @@ body {
     margin-bottom: 8px;
 }
 
-.form-wrapper input {
+.form-wrapper input,
+.form-wrapper select {
     width: 100%;
+    min-height: 46px;
     padding: 11px 13px;
 
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
 
     background-color: white;
-
+    color: var(--text);
     font-size: 14px;
 
-    transition: 0.2s ease;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
 }
 
-.form-wrapper input:focus {
-    outline: none;
-    border-color: #2563eb;
+.form-wrapper select {
+    padding-right: 36px;
+}
 
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+.form-wrapper input:focus,
+.form-wrapper select:focus {
+    outline: none;
+    border-color: var(--secondary);
+
+    box-shadow: 0 0 0 3px
+                rgba(50, 100, 87, 0.12);
 }
 
 .form-wrapper input::placeholder {
@@ -221,11 +238,11 @@ body {
 
 
 /* ========================================
-   PASSWORD HELP & ERRORS
+   PASSWORD HELP AND ERRORS
 ======================================== */
 
 .password-help {
-    color: #64748b;
+    color: var(--muted);
     font-size: 12px;
     line-height: 1.6;
 
@@ -234,65 +251,219 @@ body {
 }
 
 .field-error {
-    color: #dc2626;
+    color: var(--danger);
     font-size: 12px;
     margin-top: 5px;
 }
 
-.alert {
+.form-wrapper .alert {
+    border-radius: var(--radius);
     font-size: 13px;
 }
 
 
 /* ========================================
-   REGISTER BUTTON
+   SHARED AUTHENTICATION BUTTONS
 ======================================== */
 
 .register-btn {
-    background-color: #2563eb;
+    background-color: var(--primary);
     color: white;
 
+    min-height: 48px;
     padding: 12px;
 
     border: none;
-    border-radius: 7px;
+    border-radius: 8px;
 
     font-size: 15px;
     font-weight: 600;
 
-    transition: 0.2s ease;
+    transition: background-color 0.2s,
+                transform 0.2s;
+}
+
+.register-btn:hover,
+.register-btn:active {
+    background-color: var(--primary-hover);
+    color: white;
 }
 
 .register-btn:hover {
-    background-color: #1d4ed8;
-    color: white;
-
     transform: translateY(-1px);
+}
+
+.register-btn:active {
+    transform: translateY(0);
+}
+
+.register-btn:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
 }
 
 
 /* ========================================
-   LOGIN LINK
+   LOGIN AND REGISTER LINKS
 ======================================== */
 
 .login-link {
     text-align: center;
-
     margin-top: 25px;
 
-    color: #64748b;
+    color: var(--muted);
     font-size: 14px;
 }
 
 .login-link a {
-    color: #2563eb;
+    color: var(--primary);
     font-weight: 600;
-
     text-decoration: none;
 }
 
 .login-link a:hover {
     text-decoration: underline;
+}
+
+
+/* ========================================
+   LOGIN PAGE
+======================================== */
+
+.login-form-wrapper {
+    max-width: 420px;
+}
+
+.login-heading-icon {
+    width: 56px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--primary-light);
+    color: var(--primary);
+
+    border-radius: 14px;
+    font-size: 26px;
+
+    margin-bottom: 24px;
+}
+
+.login-form-wrapper .form-heading {
+    margin-bottom: 32px;
+}
+
+
+/* ========================================
+   LOGIN INPUT ICONS
+======================================== */
+
+.auth-input-wrapper {
+    position: relative;
+}
+
+.auth-input-wrapper .auth-input {
+    min-height: 48px;
+    padding-left: 44px;
+    border-radius: var(--radius);
+}
+
+.auth-input-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 16px;
+
+    transform: translateY(-50%);
+
+    color: var(--muted);
+    font-size: 18px;
+
+    pointer-events: none;
+}
+
+.auth-input-wrapper .password-input {
+    padding-right: 48px;
+}
+
+
+/* ========================================
+   PASSWORD VISIBILITY TOGGLE
+======================================== */
+
+.password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 14px;
+
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    color: var(--muted);
+    font-size: 18px;
+
+    padding: 4px;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--secondary);
+    border-radius: 4px;
+}
+
+
+/* ========================================
+   LOGIN BUTTON
+======================================== */
+
+.login-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: var(--radius);
+}
+
+
+/* ========================================
+   AUTHENTICATION DIVIDER
+======================================== */
+
+.auth-divider {
+    margin-top: 30px;
+    padding-top: 24px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* ========================================
+   SECURITY NOTE
+======================================== */
+
+.security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    margin-top: 28px;
+
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.security-note i {
+    font-size: 15px;
 }
 
 
@@ -314,7 +485,6 @@ body {
     .info-content h1 {
         font-size: 32px;
     }
-
 }
 
 @media (max-width: 650px) {
@@ -345,4 +515,17 @@ body {
         padding: 40px 25px;
     }
 
+    .login-heading-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+    }
+
+    .login-container .info-content {
+        margin: 25px 0;
+    }
+
+    .login-container .feature-list {
+        display: none;
+    }
 }

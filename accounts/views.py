@@ -1,66 +1,14 @@
+from django.http import HttpResponseForbidden
 from django.shortcuts import render, redirect
 from django.db import transaction
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth import authenticate, login, logout
+from django.contrib import messages
+from django.views.decorators.http import require_POST
+from functools import wraps
+
 from .forms import StudentRegistrationForm
 from .models import UserProfile
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login
-from django.contrib import messages
-
-def register(request):
-
-    if request.method == 'POST':
-        form = StudentRegistrationForm(request.POST)
-
-        if form.is_valid():
-            # with transaction.atomic():
-                user = form.save()
-
-                # automatically gives new accounts student role
-                # UserProfile.objects.create(
-                #     user=user,
-                #     role='STUDENT'
-                # )
-
-        return redirect('login')
-
-    else:
-        form = StudentRegistrationForm()
-
-    return render(
-        request,
-        'register.html',
-        {'form': form}
-    )
-
-# gets the account role
-@login_required
-def home(request):
-
-    # Get the currently logged-in user's profile
-    try:
-        role = request.user.profile.role
-    except UserProfile.DoesNotExist:
-        # Allow Django superusers without a UserProfile
-        if request.user.is_superuser:
-            role = 'ADMIN'
-        else:
-            return redirect('login')
-
-    # Select the appropriate dashboard
-    dashboards = {
-        'STUDENT': 'dashboards/student_home.html',
-        'COMPANY': 'dashboards/company_home.html',
-        'COORDINATOR': 'dashboards/coordinator_home.html',
-        'ADMIN': 'dashboards/admin_home.html',
-    }
-
-    template = dashboards.get(role)
-
-    if template is None:
-        return redirect('login')
-
-    return render(request, template)
 
 #registration
 def register(request):
@@ -71,9 +19,12 @@ def register(request):
             with transaction.atomic():
                 user = form.save()
 
+                # Defaults to STUDENT in production
+                role = form.cleaned_data.get('role', 'STUDENT')
+
                 UserProfile.objects.create(
                     user=user,
-                    role='STUDENT'
+                    role=role
                 )
 
             return redirect('login')
@@ -106,4 +57,61 @@ def user_login(request):
 
     return render(request, 'login.html')
 
+# Logout
+@login_required
+@require_POST
+def user_logout(request):
+    logout(request)
+    return redirect('login')
 
+# gets the account role
+@login_required
+def home(request):
+    try:
+        role = request.user.profile.role
+
+    except UserProfile.DoesNotExist:
+        if request.user.is_superuser:
+            role = 'ADMIN'
+        else:
+            return HttpResponseForbidden(
+                'No user profile has been assigned.'
+            )
+
+    dashboards = {
+    'STUDENT': 'student_home',
+    'COMPANY': 'company_home',
+    'COORDINATOR': 'coordinator:dashboard',
+    'ADMIN': 'admin_home',
+    }
+
+    dashboard = dashboards.get(role)
+
+    if dashboard is None:
+        return HttpResponseForbidden('Invalid user role.')
+
+    return redirect(dashboard)
+
+# role-based access control
+def role_required(required_role):
+    def decorator(view_func):
+        @wraps(view_func)
+        @login_required
+        def wrapper(request, *args, **kwargs):
+
+            try:
+                role = request.user.profile.role
+
+            except UserProfile.DoesNotExist:
+                role = 'ADMIN' if request.user.is_superuser else None
+
+            if role != required_role:
+                return HttpResponseForbidden(
+                    'You do not have permission to access this page.'
+                )
+
+            return view_func(request, *args, **kwargs)
+
+        return wrapper
+
+    return decorator

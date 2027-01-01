@@ -1,0 +1,74 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}IMS{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+          rel="stylesheet">
+
+    <!-- Shared colour palette -->
+    <link rel="stylesheet"
+        href="{% static 'css/theme.css' %}">
+
+    <!-- Shared dashboard styling -->
+    <link rel="stylesheet"
+        href="{% static 'css/base.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    {% include 'includes/navbar.html' %}
+
+    <div class="app-layout">
+
+        {% include 'includes/sidebar.html' %}
+
+        <main class="main-content">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="page-header">
+
+                <h1>{% block page_title %}{% endblock %}</h1>
+
+                <p class="page-description">
+                    {% block page_description %}{% endblock %}
+                </p>
+
+            </div>
+
+            {% block content %}{% endblock %}
+
+        </main>
+
+    </div>
+
+    <footer class="app-footer">
+        Internship Matching System
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

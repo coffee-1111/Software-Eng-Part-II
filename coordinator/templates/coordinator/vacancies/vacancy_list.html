@@ -1,0 +1,218 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Internship Vacancies{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <h2 class="fw-bold">Internship Vacancies</h2>
+
+    <p class="text-muted">
+        Review and manage internship vacancies
+        submitted by companies.
+    </p>
+
+    <!-- Summary cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted">Pending Review</p>
+                    <h2 class="text-warning">
+                        {{ pending_count }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted">Approved</p>
+                    <h2 class="text-success">
+                        {{ approved_count }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-muted">Rejected</p>
+                    <h2 class="text-danger">
+                        {{ rejected_count }}
+                    </h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Vacancy filters -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form method="GET" class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+                    <label class="form-label" for="status">
+                        Approval Status
+                    </label>
+
+                    <select name="status" id="status"
+                            class="form-select">
+
+                        <option value="">All Statuses</option>
+
+                        {% for value, label in status_choices %}
+                            <option value="{{ value }}"
+                                {% if selected_status == value %}
+                                    selected
+                                {% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label" for="company">
+                        Company
+                    </label>
+
+                    <select name="company" id="company"
+                            class="form-select">
+
+                        <option value="">All Companies</option>
+
+                        {% for company in companies %}
+                            <option value="{{ company.company_id }}"
+                                {% if selected_company == company.company_id|stringformat:"s" %}
+                                    selected
+                                {% endif %}>
+                                {{ company.company_name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+
+                    <button type="submit" class="btn btn-primary">
+                        Filter
+                    </button>
+
+                    <a href="{% url 'coordinator:vacancy_list' %}"
+                       class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Vacancy table -->
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h5 class="mb-3">Vacancy Records</h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Position</th>
+                            <th>Company</th>
+                            <th>Location</th>
+                            <th>Available Slots</th>
+                            <th>Submitted Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for vacancy in vacancies %}
+
+                        <tr>
+
+                            <td>{{ vacancy.position_title }}</td>
+
+                            <td>{{ vacancy.company.company_name }}</td>
+
+                            <td>{{ vacancy.location }}</td>
+
+                            <td>{{ vacancy.available_slots }}</td>
+
+                            <td>
+                                {{ vacancy.submitted_at|date:"d M Y"|default:"—" }}
+                            </td>
+
+                            <td>
+                                {% if vacancy.approval_status == 'Pending' %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+
+                                {% elif vacancy.approval_status == 'Approved' %}
+
+                                    <span class="badge bg-success">
+                                        Approved
+                                    </span>
+
+                                {% elif vacancy.approval_status == 'Rejected' %}
+
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'coordinator:vacancy_detail' vacancy.vacancy_id %}"
+                                   class="btn btn-sm btn-outline-primary">
+                                    View Details
+                                </a>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="7"
+                                class="text-center text-muted py-4">
+                                No vacancies found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

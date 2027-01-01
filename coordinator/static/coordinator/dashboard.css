@@ -1,0 +1,297 @@
+/* =========================
+   STATISTICS CARDS
+   ========================= */
+
+.stat-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.07);
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.icon-blue {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.icon-orange {
+    background: #fff4df;
+    color: #b45309;
+}
+
+.icon-green {
+    background: #e7f5ec;
+    color: #15803d;
+}
+
+.icon-purple {
+    background: #f1eafe;
+    color: #7c3aed;
+}
+
+.stat-value {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* ========================================
+   QUICK ACTIONS
+======================================== */
+
+.quick-actions-heading {
+    margin-bottom: 24px;
+}
+
+.quick-actions-heading p {
+    font-size: 13px;
+}
+
+.quick-action {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+
+    width: 100%;
+    height: 100%;
+    min-height: 100px;
+    padding: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    color: var(--text);
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+
+/* ========================================
+   ACTION ICONS
+======================================== */
+
+.action-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+}
+
+.action-icon i {
+    font-size: 23px;
+}
+
+.action-green {
+    background: var(--primary-light);
+    color: var(--secondary);
+}
+
+.action-blue {
+    background: #eaf1ff;
+    color: #3563b8;
+}
+
+.action-purple {
+    background: #f1eafe;
+    color: #8055b5;
+}
+
+.action-orange {
+    background: #fff3e0;
+    color: #b7791f;
+}
+
+
+/* ========================================
+   ACTION CONTENT
+======================================== */
+
+.action-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.action-content h3 {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+.action-content p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+
+    margin-bottom: 0;
+}
+
+
+/* ========================================
+   ACTION ARROW
+======================================== */
+
+.action-arrow {
+    color: #94a3b8;
+    font-size: 15px;
+    flex-shrink: 0;
+
+    transition: transform 0.2s ease,
+                color 0.2s ease;
+}
+
+
+/* ========================================
+   HOVER EFFECTS
+======================================== */
+
+.quick-action:not(:disabled):hover {
+    background: #f8fbf9;
+    border-color: var(--secondary);
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 5px 15px
+                rgba(22, 62, 54, 0.08);
+
+    color: var(--text);
+}
+
+.quick-action:not(:disabled):hover .action-arrow {
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+.quick-action:not(:disabled):active {
+    transform: translateY(0);
+}
+
+.quick-action:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   DISABLED ACTIONS
+======================================== */
+
+.quick-action:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .quick-action {
+        padding: 16px;
+        gap: 12px;
+        min-height: 90px;
+    }
+
+    .action-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .action-icon i {
+        font-size: 20px;
+    }
+
+    .action-content h3 {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .quick-action,
+    .action-arrow {
+        transition: none;
+    }
+
+    .quick-action:not(:disabled):hover,
+    .quick-action:not(:disabled):hover .action-arrow {
+        transform: none;
+    }
+}
+
+
+/* =========================
+   EMPTY STATE
+   ========================= */
+
+.empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-state i {
+    display: block;
+    font-size: 40px;
+    color: #94a3b8;
+    margin-bottom: 16px;
+}
+
+.empty-state h6 {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.empty-state p {
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+a.quick-action {
+    text-decoration: none;
+}
+
+a.quick-action:hover {
+    background: var(--primary-light);
+    border-color: var(--secondary);
+    color: var(--primary);
+}

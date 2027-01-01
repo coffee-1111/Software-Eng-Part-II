@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    Coordinator Dashboard | IMS
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet"
+          href="{% static 'coordinator/dashboard.css' %}">
+{% endblock %}
+
+{% block page_title %}
+    Coordinator Dashboard
+{% endblock %}
+
+{% block page_description %}
+    Welcome back, {{ request.user.first_name|default:request.user.username }}!
+    Here's your internship overview.
+{% endblock %}
+
+{% block content %}
+
+<!-- Statistics Cards -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+
+                <div class="stat-icon icon-blue">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <div class="stat-value">
+                    {{ total_students|default_if_none:"—"|default:"—" }}
+                </div>
+
+                <div class="stat-label">
+                    Total Students
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+
+                <div class="stat-icon icon-orange">
+                    <i class="bi bi-file-earmark-text"></i>
+                </div>
+
+                <div class="stat-value">
+                    {{ pending_applications|default_if_none:"—"|default:"—" }}
+                </div>
+
+                <div class="stat-label">
+                    Pending Applications
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+
+                <div class="stat-icon icon-green">
+                    <i class="bi bi-briefcase"></i>
+                </div>
+
+                <div class="stat-value">
+                    {{ active_placements|default_if_none:"—"|default:"—" }}
+                </div>
+
+                <div class="stat-label">
+                    Active Placements
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+
+                <div class="stat-icon icon-purple">
+                    <i class="bi bi-journal-text"></i>
+                </div>
+
+                <div class="stat-value">
+                    {{ pending_reports|default_if_none:"—"|default:"—" }}
+                </div>
+
+                <div class="stat-label">
+                    Pending Reports
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Quick Actions -->
+
+<div class="card quick-actions-card mb-4">
+
+    <div class="card-body">
+
+        <div class="quick-actions-heading">
+            <h2 class="section-title mb-1">
+                Quick Actions
+            </h2>
+
+            <p class="text-muted mb-0">
+                Access your frequently used management tools.
+            </p>
+        </div>
+
+        <div class="row g-3">
+
+            <!-- Manage Vacancies -->
+            <div class="col-md-6">
+
+                <a href="{% url 'coordinator:vacancy_list' %}"
+                   class="quick-action">
+
+                    <div class="action-icon action-green">
+                        <i class="bi bi-briefcase"></i>
+                    </div>
+
+                    <div class="action-content">
+                        <h3>Manage Vacancies</h3>
+
+                        <p>
+                            Review and approve internship listings
+                        </p>
+                    </div>
+
+                    <i class="bi bi-chevron-right action-arrow"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- Review Applications -->
+            <div class="col-md-6">
+
+                <button type="button"
+                        class="quick-action"
+                        disabled>
+
+                    <div class="action-icon action-blue">
+                        <i class="bi bi-file-earmark-check"></i>
+                    </div>
+
+                    <div class="action-content">
+                        <h3>Review Applications</h3>
+
+                        <p>
+                            Monitor applicants and suitability scores
+                        </p>
+                    </div>
+
+                    <i class="bi bi-chevron-right action-arrow"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- Manage Placements -->
+            <div class="col-md-6">
+
+                <button type="button"
+                        class="quick-action"
+                        disabled>
+
+                    <div class="action-icon action-purple">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+
+                    <div class="action-content">
+                        <h3>Manage Placements</h3>
+
+                        <p>
+                            Coordinate student internship placements
+                        </p>
+                    </div>
+
+                    <i class="bi bi-chevron-right action-arrow"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- Progress Monitoring -->
+            <div class="col-md-6">
+
+                <button type="button"
+                        class="quick-action"
+                        disabled>
+
+                    <div class="action-icon action-orange">
+                        <i class="bi bi-clipboard-data"></i>
+                    </div>
+
+                    <div class="action-content">
+                        <h3>Progress Monitoring</h3>
+
+                        <p>
+                            Track reports and student performance
+                        </p>
+                    </div>
+
+                    <i class="bi bi-chevron-right action-arrow"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Recent Applications -->
+
+<div class="card mb-4">
+
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between
+                    align-items-center mb-3">
+
+            <h2 class="section-title mb-0">
+                Recent Applications
+            </h2>
+
+            <button class="btn btn-outline-primary" disabled>
+                View All
+                <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Company</th>
+                        <th>Position</th>
+                        <th>Date Applied</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td colspan="6">
+
+                            <div class="empty-state">
+
+                                <i class="bi bi-inbox"></i>
+
+                                <h6>No application data loaded</h6>
+
+                                <p>
+                                    Applications will appear here
+                                    once the dashboard is connected
+                                    to the database.
+                                </p>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

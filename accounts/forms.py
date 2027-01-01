@@ -1,6 +1,8 @@
 from django import forms
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm
+from .models import UserProfile
 
 
 class StudentRegistrationForm(UserCreationForm):
@@ -22,10 +24,27 @@ class StudentRegistrationForm(UserCreationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+        # Enable role selection during development only
+        if settings.DEBUG and settings.ALLOW_TEST_ROLE_REGISTRATION:
+            self.fields['role'] = forms.ChoiceField(
+                choices=UserProfile.ROLE_CHOICES,
+                required=True,
+                initial='STUDENT',
+                label='Account Role'
+            )
+
+            self.fields['email'].label = 'Email Address'
+
+        # Apply Bootstrap styling
         for field in self.fields.values():
-            field.widget.attrs.update({
-                'class': 'form-control'
-            })
+            if isinstance(field.widget, forms.Select):
+                field.widget.attrs.update({
+                    'class': 'form-select'
+                })
+            else:
+                field.widget.attrs.update({
+                    'class': 'form-control'
+                })
 
     def clean_email(self):
         email = self.cleaned_data['email'].lower()

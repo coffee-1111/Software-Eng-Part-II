@@ -1,0 +1,29 @@
+:root {
+    /* Brand colours */
+    --primary: #163e36;
+    --primary-hover: #24574b;
+    --primary-light: #e3efe9;
+    --secondary: #326457;
+
+    /* Authentication colours */
+    --auth-gradient-start: #163e36;
+    --auth-gradient-end: #326457;
+    --auth-text-light: #dbece5;
+    --auth-text-muted: #b6d1c8;
+
+    /* Neutral colours */
+    --background: #f4f6f8;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e2e8f0;
+
+    /* Status colours */
+    --success: #198754;
+    --danger: #dc3545;
+    --warning: #f59e0b;
+
+    /* Shared components */
+    --radius: 10px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}

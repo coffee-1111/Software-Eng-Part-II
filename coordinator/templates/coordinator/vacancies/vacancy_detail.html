@@ -1,0 +1,181 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Vacancy Details{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <a href="{% url 'coordinator:vacancy_list' %}"
+       class="btn btn-outline-secondary mb-3">
+        &larr; Back to Vacancies
+    </a>
+
+    <h2 class="fw-bold">{{ vacancy.position_title }}</h2>
+
+    <p class="text-muted">
+        {{ vacancy.company.company_name }}
+    </p>
+
+    <div class="row g-4">
+
+        <!-- Vacancy information -->
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body">
+
+                    <h5>Vacancy Information</h5>
+
+                    <hr>
+
+                    <p><strong>Location:</strong>
+                        {{ vacancy.location }}
+                    </p>
+
+                    <p><strong>Internship Duration:</strong>
+                        {{ vacancy.internship_duration }}
+                    </p>
+
+                    <p><strong>Available Slots:</strong>
+                        {{ vacancy.available_slots }}
+                    </p>
+
+                    <p><strong>Application Deadline:</strong>
+                        {{ vacancy.application_deadline|date:"d M Y" }}
+                    </p>
+
+                    <p><strong>Submitted Date:</strong>
+                        {{ vacancy.submitted_at|date:"d M Y"|default:"—" }}
+                    </p>
+
+                    <hr>
+
+                    <h5>Job Description</h5>
+
+                    {{ vacancy.job_description|linebreaks }}
+
+                    <h5>Required Qualifications</h5>
+
+                    {{ vacancy.required_qualifications|linebreaks }}
+
+                    <h5>Required Skills</h5>
+
+                    {% for vacancy_skill in vacancy.vacancy_skills.all %}
+
+                        <span class="badge bg-secondary me-1 mb-1">
+                            {{ vacancy_skill.skill.skill_name }}
+                        </span>
+
+                    {% empty %}
+
+                        <p class="text-muted">
+                            No required skills specified.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Company and approval information -->
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body">
+
+                    <h5>Company Information</h5>
+
+                    <hr>
+
+                    <p><strong>Company:</strong>
+                        {{ vacancy.company.company_name }}
+                    </p>
+
+                    <p><strong>Industry:</strong>
+                        {{ vacancy.company.industry }}
+                    </p>
+
+                    <p><strong>Email:</strong>
+                        {{ vacancy.company.contact_email }}
+                    </p>
+
+                    <p><strong>Contact Number:</strong>
+                        {{ vacancy.company.contact_number }}
+                    </p>
+
+                    <p><strong>Address:</strong>
+                        {{ vacancy.company.company_address }}
+                    </p>
+
+                    <p><strong>Description:</strong>
+                        {{ vacancy.company.company_description }}
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h5>Approval Information</h5>
+
+                    <hr>
+
+                    <p><strong>Status:</strong>
+                        {{ vacancy.approval_status }}
+                    </p>
+
+                    {% if vacancy.approval_status == 'Pending' %}
+
+                        <p class="text-muted">
+                            This vacancy is awaiting review.
+                        </p>
+
+                    {% else %}
+
+                        <p><strong>Reviewed By:</strong>
+
+                            {% if vacancy.coordinator %}
+                                {{ vacancy.coordinator.user.get_full_name|default:vacancy.coordinator.user.username }}
+                            {% else %}
+                                —
+                            {% endif %}
+
+                        </p>
+
+                        <p><strong>Reviewed Date:</strong>
+                            {{ vacancy.reviewed_at|date:"d M Y"|default:"—" }}
+                        </p>
+
+                        {% if vacancy.approval_status == 'Rejected' %}
+
+                            <p><strong>Rejection Reason:</strong></p>
+
+                            <p class="text-danger">
+                                {{ vacancy.rejection_reason }}
+                            </p>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

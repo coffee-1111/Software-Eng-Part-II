@@ -1,0 +1,461 @@
+/* =========================
+   DESIGN SYSTEM
+   ========================= */
+
+:root {
+    --primary: #163e36;
+    --primary-hover: #24574b;
+    --primary-light: #e3efe9;
+    --secondary: #326457;
+
+    --background: #f4f6f8;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #64748b;
+    --border: #e2e8f0;
+
+    --success: #198754;
+    --danger: #dc3545;
+    --warning: #f59e0b;
+
+    --radius: 10px;
+
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================
+   GLOBAL
+   ========================= */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   NAVIGATION BAR
+   ========================= */
+
+.top-navbar {
+    min-height: 72px;
+    padding: 12px 24px;
+    background: var(--primary);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+}
+
+.brand:hover {
+    color: white;
+}
+
+.brand-logo {
+    background: white;
+    color: var(--primary);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.brand-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.brand-subtitle {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border: none;
+    background: transparent;
+    color: white;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+
+    background: var(--secondary);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.profile-details small {
+    opacity: 0.75;
+    font-size: 12px;
+}
+
+.dropdown-menu {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* =========================
+   APP LAYOUT
+   ========================= */
+
+.app-layout {
+    display: flex;
+    flex: 1;
+}
+
+/* =========================
+   SIDEBAR
+   ========================= */
+
+.sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    padding: 24px 16px;
+
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-heading {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 12px 16px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 14px;
+    border-radius: 8px;
+
+    color: #475569;
+    font-weight: 500;
+
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-link i {
+    font-size: 18px;
+    width: 20px;
+}
+
+.sidebar-link:not(.disabled):hover,
+.sidebar-link.active {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.sidebar-link.active {
+    font-weight: 600;
+}
+
+.sidebar-link.disabled {
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 24px;
+}
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px 14px;
+
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--danger);
+    text-align: left;
+}
+
+.sidebar-logout:hover {
+    background: #fef2f2;
+}
+
+/* =========================
+   MAIN CONTENT
+   ========================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 32px;
+}
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.page-description {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.page-description:empty {
+    display: none;
+}
+
+/* =========================
+   SHARED CARDS
+   ========================= */
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-title {
+    font-weight: 600;
+    font-size: 17px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   SHARED BUTTONS
+   ========================= */
+
+.btn {
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--primary);
+    --bs-btn-border-color: var(--primary);
+
+    --bs-btn-hover-bg: var(--primary-hover);
+    --bs-btn-hover-border-color: var(--primary-hover);
+
+    --bs-btn-active-bg: var(--primary-hover);
+    --bs-btn-active-border-color: var(--primary-hover);
+
+    --bs-btn-disabled-bg: var(--primary);
+    --bs-btn-disabled-border-color: var(--primary);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--primary);
+    --bs-btn-border-color: var(--primary);
+
+    --bs-btn-hover-bg: var(--primary);
+    --bs-btn-hover-border-color: var(--primary);
+
+    --bs-btn-active-bg: var(--primary-hover);
+    --bs-btn-active-border-color: var(--primary-hover);
+}
+
+/* =========================
+   FORMS
+   ========================= */
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border-color: var(--border);
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(50, 100, 87, 0.12);
+}
+
+.form-label {
+    font-weight: 500;
+}
+
+/* =========================
+   TABLES
+   ========================= */
+
+.table {
+    font-size: 14px;
+    vertical-align: middle;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background: var(--background);
+    color: var(--muted);
+    font-weight: 600;
+    padding: 14px;
+}
+
+.table tbody td {
+    padding: 14px;
+}
+
+/* =========================
+   STATUS BADGES
+   ========================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-in-progress {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status-completed {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.app-footer {
+    padding: 16px;
+    background: white;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 768px) {
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .profile-details {
+        display: none;
+    }
+
+    .brand-subtitle {
+        display: none;
+    }
+
+    .page-header h1 {
+        font-size: 23px;
+    }
+}
